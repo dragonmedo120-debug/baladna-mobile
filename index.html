@@ -1,1113 +1,2258 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#0f172a" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="مركز بلدنا" />
-<link rel="manifest" href="manifest.json" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="icon.png" />
-<title>مركز بلدنا — متابعة الحسابات والصيانة (موبايل)</title>
-<style>
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;
+
+&lt;head&gt;
+
+&lt;meta charset=&quot;UTF-8&quot; /&gt;
+
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+
+&lt;meta name=&quot;theme-color&quot; content=&quot;#0f172a&quot; /&gt;
+
+&lt;meta name=&quot;apple-mobile-web-app-capable&quot; content=&quot;yes&quot; /&gt;
+
+&lt;meta name=&quot;apple-mobile-web-app-status-bar-style&quot; content=&quot;black-translucent&quot; /&gt;
+
+&lt;meta name=&quot;apple-mobile-web-app-title&quot; content=&quot;مركز بلدنا&quot; /&gt;
+
+&lt;link rel=&quot;manifest&quot; href=&quot;manifest.json&quot; /&gt;
+
+&lt;link rel=&quot;icon&quot; type=&quot;image/png&quot; href=&quot;icon.png&quot; /&gt;
+
+&lt;link rel=&quot;apple-touch-icon&quot; href=&quot;icon.png&quot; /&gt;
+
+&lt;title&gt;مركز بلدنا — متابعة الحسابات والصيانة (موبايل)&lt;/title&gt;
+
+&lt;style&gt;
+
   :root {
+
     --bg: #0f172a;
+
     --surface: #161f2b;
+
     --card: #1e293b;
+
     --card-alt: #16202e;
+
     --border: #2e3d52;
+
     --text: #f8fafc;
+
     --muted: #94a3b8;
+
     --sky: #38bdf8;
+
     --emerald: #10b981;
+
     --mint: #6ee7b7;
+
     --amber: #f59e0b;
+
     --gold: #fde68a;
+
     --purple: #a855f7;
+
     --red: #ef4444;
+
     --wa: #16a34a;
+
   }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
   html, body {
+
     margin: 0;
+
     padding: 0;
+
     background: var(--bg);
+
     color: var(--text);
-    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+
+    font-family: &#39;Segoe UI&#39;, Tahoma, Arial, sans-serif;
+
     min-height: 100vh;
+
     overscroll-behavior-y: contain;
+
   }
+
+
 
   /* ترويسة الموبايل الثابتة */
+
   .app-header {
+
     position: sticky;
+
     top: 0;
+
     z-index: 40;
+
     background: rgba(22, 31, 43, 0.96);
+
     backdrop-filter: blur(8px);
+
     border-bottom: 1px solid var(--border);
+
     padding: 10px 14px;
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 10px;
+
   }
+
   .brand {
+
     display: flex;
+
     align-items: center;
+
     gap: 10px;
+
     min-width: 0;
+
   }
+
   .brand-ic {
+
     width: 38px;
+
     height: 38px;
+
     border-radius: 11px;
+
     background: #0f172a;
+
     border: 1.5px solid #fcd34d;
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     font-size: 19px;
+
     flex-shrink: 0;
+
   }
+
   .brand h1 {
+
     margin: 0;
+
     font-size: 14.5px;
+
     font-weight: 900;
+
     white-space: nowrap;
+
     overflow: hidden;
+
     text-overflow: ellipsis;
+
   }
+
   .brand .sub {
+
     font-size: 10.5px;
+
     color: var(--muted);
+
     display: flex;
+
     align-items: center;
+
     gap: 5px;
+
     margin-top: 1px;
+
   }
+
   .status-dot {
+
     width: 7px;
+
     height: 7px;
+
     border-radius: 50%;
+
     background: var(--mint);
+
     display: inline-block;
+
   }
+
   .status-dot.demo { background: var(--amber); }
 
+
+
   .sync-btn {
+
     border: 1px solid rgba(56, 189, 248, 0.5);
+
     background: rgba(2, 132, 199, 0.2);
+
     color: #bae6fd;
+
     padding: 7px 11px;
+
     border-radius: 10px;
+
     font-size: 12px;
+
     font-weight: 800;
+
     cursor: pointer;
+
     font-family: inherit;
+
     display: inline-flex;
+
     align-items: center;
+
     gap: 5px;
+
     flex-shrink: 0;
+
   }
+
   .sync-btn:active { transform: scale(0.96); }
+
   .sync-btn.loading { opacity: 0.65; pointer-events: none; }
 
+
+
   /* شريط تنبيه الوضع التجريبي */
+
   .demo-bar {
+
     background: rgba(245, 158, 11, 0.14);
+
     border-bottom: 1px solid rgba(251, 191, 36, 0.35);
+
     color: var(--gold);
+
     padding: 7px 14px;
+
     font-size: 11.5px;
+
     font-weight: 700;
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 8px;
+
   }
+
   .demo-bar button {
+
     background: #d97706;
+
     color: #fff;
+
     border: none;
+
     border-radius: 8px;
+
     padding: 4px 10px;
+
     font-size: 11px;
+
     font-weight: 800;
+
     cursor: pointer;
+
     font-family: inherit;
+
   }
+
+
 
   /* المحتوى الرئيسي */
+
   .container {
+
     max-width: 780px;
+
     margin: 0 auto;
+
     padding: 12px 12px 86px;
+
   }
+
+
 
   /* كروت الإحصائيات */
+
   .kpi-grid {
+
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
+
     gap: 10px;
+
     margin-bottom: 14px;
+
   }
+
   .kpi {
+
     background: var(--card);
+
     border: 1px solid var(--border);
+
     border-top-width: 3px;
+
     border-radius: 13px;
+
     padding: 12px;
+
   }
+
   .kpi.sky { border-top-color: var(--sky); }
+
   .kpi.red { border-top-color: var(--red); }
+
   .kpi.emerald { border-top-color: var(--emerald); }
+
   .kpi.amber { border-top-color: var(--amber); }
+
   .kpi.purple { border-top-color: var(--purple); }
+
   .kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
   .kpi .val { font-size: 17px; font-weight: 900; margin-top: 5px; font-family: monospace; }
+
   .kpi .sub { font-size: 10.5px; color: #cbd5e1; margin-top: 3px; }
 
+
+
   /* الكارت العام */
+
   .card {
+
     background: var(--card);
+
     border: 1px solid var(--border);
+
     border-radius: 14px;
+
     padding: 13px;
+
     margin-bottom: 12px;
+
   }
+
   .card-title {
+
     font-size: 13.5px;
+
     font-weight: 800;
+
     margin: 0 0 10px;
+
     padding-bottom: 8px;
+
     border-bottom: 1px solid var(--border);
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 8px;
+
   }
+
+
 
   /* البحث والتبويبات الفرعية */
+
   .search-box {
+
     width: 100%;
+
     background: var(--surface);
+
     border: 1.5px solid #3c4f69;
+
     color: var(--text);
+
     padding: 10px 12px;
+
     border-radius: 11px;
+
     font-size: 13px;
+
     font-family: inherit;
+
     margin-bottom: 10px;
+
     outline: none;
+
   }
+
   .search-box:focus { border-color: var(--sky); }
 
+
+
   .sub-tabs {
+
     display: flex;
+
     gap: 6px;
+
     margin-bottom: 12px;
+
     overflow-x: auto;
+
     padding-bottom: 2px;
+
   }
+
   .sub-tab {
+
     flex: 1;
+
     min-width: max-content;
+
     background: var(--surface);
+
     border: 1px solid var(--border);
+
     color: #cbd5e1;
+
     padding: 8px 12px;
+
     border-radius: 10px;
+
     font-size: 12px;
+
     font-weight: 800;
+
     cursor: pointer;
+
     font-family: inherit;
+
     text-align: center;
+
   }
+
   .sub-tab.active {
+
     background: #0284c7;
+
     color: #fff;
+
     border-color: var(--sky);
+
   }
+
+
 
   /* بطاقة سجل (عميل / تاجر / صيانة) */
+
   .item-card {
+
     background: var(--card);
+
     border: 1px solid var(--border);
+
     border-right: 3px solid var(--sky);
+
     border-radius: 13px;
+
     padding: 12px;
+
     margin-bottom: 9px;
+
   }
+
   .item-card.amber-bar { border-right-color: var(--amber); }
+
   .item-card.green-bar { border-right-color: var(--emerald); }
+
   .item-card.purple-bar { border-right-color: var(--purple); }
+
   .item-card.red-bar { border-right-color: var(--red); }
 
+
+
   .item-top {
+
     display: flex;
+
     align-items: flex-start;
+
     justify-content: space-between;
+
     gap: 10px;
+
   }
+
   .item-name { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
+
   .item-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
   .item-money { font-size: 15.5px; font-weight: 900; font-family: monospace; white-space: nowrap; }
+
   .c-gold { color: var(--gold); }
+
   .c-mint { color: var(--mint); }
+
   .c-sky { color: var(--sky); }
+
   .c-red { color: #fca5a5; }
+
   .c-purple { color: #d8b4fe; }
 
+
+
   .badge {
+
     display: inline-block;
+
     padding: 2px 9px;
+
     border-radius: 999px;
+
     font-size: 10.5px;
+
     font-weight: 800;
+
   }
+
   .b-blue { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.4); }
+
   .b-amber { background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(251,191,36,0.4); }
+
   .b-green { background: rgba(16,185,129,0.16); color: var(--mint); border: 1px solid rgba(52,211,153,0.4); }
+
   .b-red { background: rgba(239,68,68,0.16); color: #fecaca; border: 1px solid rgba(248,113,113,0.4); }
+
   .b-purple { background: rgba(168,85,247,0.16); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.4); }
 
+
+
   .item-actions {
+
     display: flex;
+
     flex-wrap: wrap;
+
     gap: 7px;
+
     margin-top: 10px;
+
     padding-top: 9px;
+
     border-top: 1px solid rgba(148, 163, 184, 0.14);
+
   }
+
   .btn {
+
     border: none;
+
     border-radius: 9px;
+
     padding: 7px 11px;
+
     font-size: 12px;
+
     font-weight: 800;
+
     color: #fff;
+
     cursor: pointer;
+
     font-family: inherit;
+
     display: inline-flex;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 5px;
+
   }
+
   .btn-wa { background: var(--wa); }
+
   .btn-blue { background: #2563eb; }
+
   .btn-slate { background: #334155; color: #e2e8f0; }
+
   .btn-emerald { background: #059669; }
+
   .btn-amber { background: #d97706; }
+
   .btn-full { width: 100%; padding: 11px; font-size: 13px; }
 
+
+
   /* قائمة أسعار المطبوعات */
+
   .price-row {
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 10px;
+
     padding: 10px 12px;
+
     background: var(--card);
+
     border: 1px solid var(--border);
+
     border-radius: 11px;
+
     margin-bottom: 8px;
+
   }
+
+
 
   /* شريط التنقل السفلي للموبايل */
+
   .bottom-nav {
+
     position: fixed;
+
     bottom: 0;
+
     left: 0;
+
     right: 0;
+
     z-index: 50;
+
     background: rgba(22, 31, 43, 0.98);
+
     border-top: 1px solid var(--border);
+
     display: grid;
+
     grid-template-columns: repeat(6, 1fr);
+
     padding: 5px 4px env(safe-area-inset-bottom, 6px);
+
   }
+
   .bnav-btn {
+
     background: transparent;
+
     border: none;
+
     color: var(--muted);
+
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     justify-content: center;
+
     gap: 2px;
+
     padding: 5px 2px;
+
     font-size: 10px;
+
     font-weight: 800;
+
     cursor: pointer;
+
     font-family: inherit;
+
     border-radius: 9px;
+
   }
+
   .bnav-btn .ic { font-size: 17px; line-height: 1.1; }
+
   .bnav-btn.active {
+
     color: var(--mint);
+
     background: rgba(16, 185, 129, 0.14);
+
   }
+
+
 
   /* نافذة كشف الحساب المنبثقة */
+
   .modal-backdrop {
+
     position: fixed;
+
     inset: 0;
+
     z-index: 80;
+
     background: rgba(7, 11, 20, 0.78);
+
     display: none;
+
     align-items: flex-end;
+
     justify-content: center;
+
   }
+
   .modal-backdrop.open { display: flex; }
+
   .modal-sheet {
+
     background: var(--surface);
+
     border-top: 2px solid var(--sky);
+
     border-radius: 18px 18px 0 0;
+
     width: 100%;
+
     max-width: 720px;
+
     max-height: 86vh;
+
     display: flex;
+
     flex-direction: column;
+
     overflow: hidden;
+
   }
+
   .modal-head {
+
     padding: 14px 16px;
+
     border-bottom: 1px solid var(--border);
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
+
     gap: 10px;
+
   }
+
   .modal-body {
+
     padding: 14px 16px;
+
     overflow-y: auto;
+
     flex: 1;
+
   }
+
   .log-row {
+
     background: var(--card);
+
     border: 1px solid var(--border);
+
     border-radius: 10px;
+
     padding: 9px 11px;
+
     margin-bottom: 8px;
+
     display: flex;
+
     justify-content: space-between;
+
     align-items: flex-start;
+
     gap: 10px;
+
   }
+
   .field-lbl { display: block; font-size: 12px; color: #bae6fd; font-weight: 700; margin: 10px 0 5px; }
+
   .code-box {
+
     background: #0b1220;
+
     border: 1px solid #334155;
+
     border-radius: 10px;
+
     padding: 10px;
+
     font-family: monospace;
+
     font-size: 11px;
+
     color: #86efac;
+
     direction: ltr;
+
     text-align: left;
+
     overflow-x: auto;
+
     white-space: pre;
+
     max-height: 220px;
+
   }
+
   .empty {
+
     text-align: center;
+
     padding: 28px 14px;
+
     color: var(--muted);
+
     font-size: 13px;
+
     background: var(--card);
+
     border-radius: 12px;
+
     border: 1px dashed var(--border);
+
   }
+
   .toast {
+
     position: fixed;
+
     top: 66px;
+
     left: 50%;
+
     transform: translateX(-50%);
+
     z-index: 99;
+
     background: #065f46;
+
     border: 1px solid #34d399;
+
     color: #ecfdf5;
+
     padding: 9px 16px;
+
     border-radius: 999px;
+
     font-size: 12.5px;
+
     font-weight: 800;
+
     display: none;
+
     box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+
     white-space: nowrap;
+
   }
+
   .toast.err { background: #7f1d1d; border-color: #f87171; }
+
   .toast.show { display: block; }
-</style>
-</head>
-<body>
 
-<div id="toast" class="toast"></div>
+&lt;/style&gt;
 
-<header class="app-header">
-  <div class="brand">
-    <div class="brand-ic" style="padding:3px; overflow:hidden;"><img src="icon.png" alt="شعار بلدنا" style="width:100%; height:100%; object-fit:contain;" onerror="this.parentElement.textContent='📘'" /></div>
-    <div style="min-width:0;">
-      <h1 id="hdrShopName">مركز بلدنا — متابعة الموبايل</h1>
-      <div class="sub">
-        <span id="hdrDot" class="status-dot demo"></span>
-        <span id="hdrSyncTime">وضع المعاينة التجريبي</span>
-      </div>
-    </div>
-  </div>
-  <button id="btnSyncNow" class="sync-btn" onclick="syncFromCloud()">🔄 تحديث</button>
-</header>
+&lt;/head&gt;
 
-<div id="demoBar" class="demo-bar">
-  <span>💡 هذه بيانات تجريبية للمعاينة — اربط جوجل درايف أو استورد ملف نسخة</span>
-  <button onclick="switchTab('settings')">الربط الآن</button>
-</div>
+&lt;body&gt;
 
-<main class="container" id="mainView"></main>
 
-<nav class="bottom-nav">
-  <button class="bnav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="ic">🏠</span><span>الرئيسية</span></button>
-  <button class="bnav-btn" data-tab="customers" onclick="switchTab('customers')"><span class="ic">👥</span><span>العملاء</span></button>
-  <button class="bnav-btn" data-tab="repairs" onclick="switchTab('repairs')"><span class="ic">💻</span><span>الصيانة</span></button>
-  <button class="bnav-btn" data-tab="partners" onclick="switchTab('partners')"><span class="ic">🏪</span><span>التجار</span></button>
-  <button class="bnav-btn" data-tab="prints" onclick="switchTab('prints')"><span class="ic">🖨️</span><span>المطبوعات</span></button>
-  <button class="bnav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="ic">⚙️</span><span>الربط</span></button>
-</nav>
 
-<!-- نافذة كشف الحساب -->
-<div id="statementModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <div>
-        <div id="mTitle" style="font-size:15px; font-weight:900;">كشف حساب</div>
-        <div id="mSub" style="font-size:11.5px; color:#94a3b8; margin-top:2px;"></div>
-      </div>
-      <button class="btn btn-slate" onclick="closeModal()">✕ إغلاق</button>
-    </div>
-    <div id="mBody" class="modal-body"></div>
-  </div>
-</div>
+&lt;div id=&quot;toast&quot; class=&quot;toast&quot;&gt;&lt;/div&gt;
 
-<script>
-const STORAGE_DATA_KEY = 'baladna_mobile_cached_data_v1';
-const STORAGE_CFG_KEY = 'baladna_mobile_cfg_v1';
+
+
+&lt;header class=&quot;app-header&quot;&gt;
+
+  &lt;div class=&quot;brand&quot;&gt;
+
+    &lt;div class=&quot;brand-ic&quot; style=&quot;padding:3px; overflow:hidden;&quot;&gt;&lt;img src=&quot;icon.png&quot; alt=&quot;شعار بلدنا&quot; style=&quot;width:100%; height:100%; object-fit:contain;&quot; onerror=&quot;this.parentElement.textContent=&#39;📘&#39;&quot; /&gt;&lt;/div&gt;
+
+    &lt;div style=&quot;min-width:0;&quot;&gt;
+
+      &lt;h1 id=&quot;hdrShopName&quot;&gt;مركز بلدنا — متابعة الموبايل&lt;/h1&gt;
+
+      &lt;div class=&quot;sub&quot;&gt;
+
+        &lt;span id=&quot;hdrDot&quot; class=&quot;status-dot demo&quot;&gt;&lt;/span&gt;
+
+        &lt;span id=&quot;hdrSyncTime&quot;&gt;وضع المعاينة التجريبي&lt;/span&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+  &lt;button id=&quot;btnSyncNow&quot; class=&quot;sync-btn&quot; onclick=&quot;syncFromCloud()&quot;&gt;🔄 تحديث&lt;/button&gt;
+
+&lt;/header&gt;
+
+
+
+&lt;div id=&quot;demoBar&quot; class=&quot;demo-bar&quot;&gt;
+
+  &lt;span&gt;💡 هذه بيانات تجريبية للمعاينة — اربط جوجل درايف أو استورد ملف نسخة&lt;/span&gt;
+
+  &lt;button onclick=&quot;switchTab(&#39;settings&#39;)&quot;&gt;الربط الآن&lt;/button&gt;
+
+&lt;/div&gt;
+
+
+
+&lt;main class=&quot;container&quot; id=&quot;mainView&quot;&gt;&lt;/main&gt;
+
+
+
+&lt;nav class=&quot;bottom-nav&quot;&gt;
+
+  &lt;button class=&quot;bnav-btn active&quot; data-tab=&quot;dashboard&quot; onclick=&quot;switchTab(&#39;dashboard&#39;)&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🏠&lt;/span&gt;&lt;span&gt;الرئيسية&lt;/span&gt;&lt;/button&gt;
+
+  &lt;button class=&quot;bnav-btn&quot; data-tab=&quot;customers&quot; onclick=&quot;switchTab(&#39;customers&#39;)&quot;&gt;&lt;span class=&quot;ic&quot;&gt;👥&lt;/span&gt;&lt;span&gt;العملاء&lt;/span&gt;&lt;/button&gt;
+
+  &lt;button class=&quot;bnav-btn&quot; data-tab=&quot;repairs&quot; onclick=&quot;switchTab(&#39;repairs&#39;)&quot;&gt;&lt;span class=&quot;ic&quot;&gt;💻&lt;/span&gt;&lt;span&gt;الصيانة&lt;/span&gt;&lt;/button&gt;
+
+  &lt;button class=&quot;bnav-btn&quot; data-tab=&quot;partners&quot; onclick=&quot;switchTab(&#39;partners&#39;)&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🏪&lt;/span&gt;&lt;span&gt;التجار&lt;/span&gt;&lt;/button&gt;
+
+  &lt;button class=&quot;bnav-btn&quot; data-tab=&quot;prints&quot; onclick=&quot;switchTab(&#39;prints&#39;)&quot;&gt;&lt;span class=&quot;ic&quot;&gt;🖨️&lt;/span&gt;&lt;span&gt;المطبوعات&lt;/span&gt;&lt;/button&gt;
+
+  &lt;button class=&quot;bnav-btn&quot; data-tab=&quot;settings&quot; onclick=&quot;switchTab(&#39;settings&#39;)&quot;&gt;&lt;span class=&quot;ic&quot;&gt;⚙️&lt;/span&gt;&lt;span&gt;الربط&lt;/span&gt;&lt;/button&gt;
+
+&lt;/nav&gt;
+
+
+
+&lt;!-- نافذة كشف الحساب --&gt;
+
+&lt;div id=&quot;statementModal&quot; class=&quot;modal-backdrop&quot; onclick=&quot;if(event.target===this) closeModal()&quot;&gt;
+
+  &lt;div class=&quot;modal-sheet&quot;&gt;
+
+    &lt;div class=&quot;modal-head&quot;&gt;
+
+      &lt;div&gt;
+
+        &lt;div id=&quot;mTitle&quot; style=&quot;font-size:15px; font-weight:900;&quot;&gt;كشف حساب&lt;/div&gt;
+
+        &lt;div id=&quot;mSub&quot; style=&quot;font-size:11.5px; color:#94a3b8; margin-top:2px;&quot;&gt;&lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;button class=&quot;btn btn-slate&quot; onclick=&quot;closeModal()&quot;&gt;✕ إغلاق&lt;/button&gt;
+
+    &lt;/div&gt;
+
+    &lt;div id=&quot;mBody&quot; class=&quot;modal-body&quot;&gt;&lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+
+
+&lt;script&gt;
+
+const STORAGE_DATA_KEY = &#39;baladna_mobile_cached_data_v1&#39;;
+
+const STORAGE_CFG_KEY = &#39;baladna_mobile_cfg_v1&#39;;
+
+
 
 const DEMO_DATA = {
+
   isDemo: true,
-  shopName: 'مركز بلدنا للخدمات الطلابية والإعلانية',
-  backupDate: 'معاينة تجريبية',
+
+  shopName: &#39;مركز بلدنا للخدمات الطلابية والإعلانية&#39;,
+
+  backupDate: &#39;معاينة تجريبية&#39;,
+
   sales: [
-    { id: 's1', desc: 'آجل: بنر 2×1 متر', amount: 340, paymentType: 'credit', customerName: 'أ/ أولاد الدريس', date: 'الأحد 29/11/2026 — 02:15 م', isoDate: '2026-11-29' },
-    { id: 's2', desc: 'طباعة وتصوير مذكرات', amount: 185, paymentType: 'cash', date: 'الأحد 29/11/2026 — 04:30 م', isoDate: '2026-11-29' }
+
+    { id: &#39;s1&#39;, desc: &#39;آجل: بنر 2×1 متر&#39;, amount: 340, paymentType: &#39;credit&#39;, customerName: &#39;أ/ أولاد الدريس&#39;, date: &#39;الأحد 29/11/2026 — 02:15 م&#39;, isoDate: &#39;2026-11-29&#39; },
+
+    { id: &#39;s2&#39;, desc: &#39;طباعة وتصوير مذكرات&#39;, amount: 185, paymentType: &#39;cash&#39;, date: &#39;الأحد 29/11/2026 — 04:30 م&#39;, isoDate: &#39;2026-11-29&#39; }
+
   ],
+
   expenses: [
-    { id: 'e1', desc: 'أحبار وورق تصوير', amount: 450, date: 'الأحد 29/11/2026 — 11:00 ص', isoDate: '2026-11-29' }
+
+    { id: &#39;e1&#39;, desc: &#39;أحبار وورق تصوير&#39;, amount: 450, date: &#39;الأحد 29/11/2026 — 11:00 ص&#39;, isoDate: &#39;2026-11-29&#39; }
+
   ],
+
   collections: [
-    { id: 'c1', name: 'أ/ أولاد الدريس', amount: 200, desc: 'سداد دفعة', date: 'الأحد 29/11/2026 — 05:10 م', isoDate: '2026-11-29' }
+
+    { id: &#39;c1&#39;, name: &#39;أ/ أولاد الدريس&#39;, amount: 200, desc: &#39;سداد دفعة&#39;, date: &#39;الأحد 29/11/2026 — 05:10 م&#39;, isoDate: &#39;2026-11-29&#39; }
+
   ],
+
   supplierPayments: [],
+
   debts: [
+
     {
-      id: 'd1', type: 'debtor', name: 'أ/ أولاد الدريس', phone: '01064572115', amount: 550, date: 'الأحد 29/11/2026 — 05:10 م',
+
+      id: &#39;d1&#39;, type: &#39;debtor&#39;, name: &#39;أ/ أولاد الدريس&#39;, phone: &#39;01064572115&#39;, amount: 550, date: &#39;الأحد 29/11/2026 — 05:10 م&#39;,
+
       history: [
-        { id: 'h1', desc: 'سداد دفعة', amount: 200, type: 'pay', date: 'الأحد 29/11/2026 — 05:10 م' },
-        { id: 'h2', desc: 'بنر 2×1 متر', amount: 340, type: 'add', date: 'الأحد 29/11/2026 — 02:15 م' },
-        { id: 'h3', desc: 'كروت شخصية 1000 كارت', amount: 410, type: 'add', date: '25/11/2026' }
+
+        { id: &#39;h1&#39;, desc: &#39;سداد دفعة&#39;, amount: 200, type: &#39;pay&#39;, date: &#39;الأحد 29/11/2026 — 05:10 م&#39; },
+
+        { id: &#39;h2&#39;, desc: &#39;بنر 2×1 متر&#39;, amount: 340, type: &#39;add&#39;, date: &#39;الأحد 29/11/2026 — 02:15 م&#39; },
+
+        { id: &#39;h3&#39;, desc: &#39;كروت شخصية 1000 كارت&#39;, amount: 410, type: &#39;add&#39;, date: &#39;25/11/2026&#39; }
+
       ]
+
     },
-    { id: 'd2', type: 'debtor', name: 'مطبعة البنا', phone: '01012345678', amount: 1250, date: '27/11/2026', history: [{ id: 'h4', desc: 'مطبوعات فينيل UV', amount: 1250, type: 'add', date: '27/11/2026' }] },
-    { id: 'd3', type: 'debtor', name: 'أ/ هند المنسي', phone: '01062929603', amount: 0, date: '28/11/2026', history: [{ id: 'h5', desc: 'سداد كامل', amount: 300, type: 'pay', date: '28/11/2026' }] },
-    { id: 'm1', type: 'creditor', name: 'مطبعة النور (المطبعة)', phone: '01112223344', amount: 4200, date: '26/11/2026', history: [{ id: 'h6', desc: 'طباعة بانر آجل', amount: 4200, type: 'add', date: '26/11/2026' }] },
-    { id: 'rp1', type: 'creditor', partnerGroup: 'repair', partnerRole: 'engineer', name: 'م/ كريم لصيانة البورد', phone: '01099887766', amount: 850, date: '28/11/2026', history: [{ id: 'h7', desc: 'صيانة آي سي إضاءة #REP-004', amount: 850, type: 'add', date: '28/11/2026' }] },
-    { id: 'rp2', type: 'creditor', partnerGroup: 'repair', partnerRole: 'parts_merchant', name: 'شركة تكنو لقطع الغيار', phone: '01223344556', amount: 1250, date: '28/11/2026', history: [{ id: 'h8', desc: 'شاشة 15.6 لاب Acer #REP-005', amount: 1250, type: 'add', date: '28/11/2026' }] }
+
+    { id: &#39;d2&#39;, type: &#39;debtor&#39;, name: &#39;مطبعة البنا&#39;, phone: &#39;01012345678&#39;, amount: 1250, date: &#39;27/11/2026&#39;, history: [{ id: &#39;h4&#39;, desc: &#39;مطبوعات فينيل UV&#39;, amount: 1250, type: &#39;add&#39;, date: &#39;27/11/2026&#39; }] },
+
+    { id: &#39;d3&#39;, type: &#39;debtor&#39;, name: &#39;أ/ هند المنسي&#39;, phone: &#39;01062929603&#39;, amount: 0, date: &#39;28/11/2026&#39;, history: [{ id: &#39;h5&#39;, desc: &#39;سداد كامل&#39;, amount: 300, type: &#39;pay&#39;, date: &#39;28/11/2026&#39; }] },
+
+    { id: &#39;m1&#39;, type: &#39;creditor&#39;, name: &#39;مطبعة النور (المطبعة)&#39;, phone: &#39;01112223344&#39;, amount: 4200, date: &#39;26/11/2026&#39;, history: [{ id: &#39;h6&#39;, desc: &#39;طباعة بانر آجل&#39;, amount: 4200, type: &#39;add&#39;, date: &#39;26/11/2026&#39; }] },
+
+    { id: &#39;rp1&#39;, type: &#39;creditor&#39;, partnerGroup: &#39;repair&#39;, partnerRole: &#39;engineer&#39;, name: &#39;م/ كريم لصيانة البورد&#39;, phone: &#39;01099887766&#39;, amount: 850, date: &#39;28/11/2026&#39;, history: [{ id: &#39;h7&#39;, desc: &#39;صيانة آي سي إضاءة #REP-004&#39;, amount: 850, type: &#39;add&#39;, date: &#39;28/11/2026&#39; }] },
+
+    { id: &#39;rp2&#39;, type: &#39;creditor&#39;, partnerGroup: &#39;repair&#39;, partnerRole: &#39;parts_merchant&#39;, name: &#39;شركة تكنو لقطع الغيار&#39;, phone: &#39;01223344556&#39;, amount: 1250, date: &#39;28/11/2026&#39;, history: [{ id: &#39;h8&#39;, desc: &#39;شاشة 15.6 لاب Acer #REP-005&#39;, amount: 1250, type: &#39;add&#39;, date: &#39;28/11/2026&#39; }] }
+
   ],
+
   repairs: [
+
     {
-      id: 'r1', ticketNo: '#REP-005', customerName: 'أ/ علي جادو', customerPhone: '01097507060',
-      deviceType: 'لاب توب', model: 'Acer', accessories: ['بدون ملحقات'], issue: 'تغيير شاشة',
-      expectedCost: 1650, finalPrice: 1650, deposit: 200, status: 'ready',
-      date: '28/11/2026', parts: [{ id: 'pt1', name: 'شاشة 15.6', cost: 1250, source: 'merchant', merchantName: 'شركة تكنو لقطع الغيار' }]
+
+      id: &#39;r1&#39;, ticketNo: &#39;#REP-005&#39;, customerName: &#39;أ/ علي جادو&#39;, customerPhone: &#39;01097507060&#39;,
+
+      deviceType: &#39;لاب توب&#39;, model: &#39;Acer&#39;, accessories: [&#39;بدون ملحقات&#39;], issue: &#39;تغيير شاشة&#39;,
+
+      expectedCost: 1650, finalPrice: 1650, deposit: 200, status: &#39;ready&#39;,
+
+      date: &#39;28/11/2026&#39;, parts: [{ id: &#39;pt1&#39;, name: &#39;شاشة 15.6&#39;, cost: 1250, source: &#39;merchant&#39;, merchantName: &#39;شركة تكنو لقطع الغيار&#39; }]
+
     },
+
     {
-      id: 'r2', ticketNo: '#REP-004', customerName: 'نورهان البنا', customerPhone: '01067827886',
-      deviceType: 'لاب توب', model: 'DELL 7540', accessories: ['شاحن أصلي'], issue: 'ضعف الإضاءة (آي سي إضاءة)',
-      expectedCost: 1100, finalPrice: '', deposit: 0, status: 'in_progress',
-      date: '27/11/2026', parts: []
+
+      id: &#39;r2&#39;, ticketNo: &#39;#REP-004&#39;, customerName: &#39;نورهان البنا&#39;, customerPhone: &#39;01067827886&#39;,
+
+      deviceType: &#39;لاب توب&#39;, model: &#39;DELL 7540&#39;, accessories: [&#39;شاحن أصلي&#39;], issue: &#39;ضعف الإضاءة (آي سي إضاءة)&#39;,
+
+      expectedCost: 1100, finalPrice: &#39;&#39;, deposit: 0, status: &#39;in_progress&#39;,
+
+      date: &#39;27/11/2026&#39;, parts: []
+
     },
+
     {
-      id: 'r3', ticketNo: '#REP-003', customerName: 'أ/ هند المنسي', customerPhone: '01062929603',
-      deviceType: 'لاب توب', model: 'ديل', accessories: ['شاحن أصلي'], issue: 'ويندوز 11',
-      expectedCost: 100, finalPrice: 100, deposit: 0, status: 'delivered',
-      date: '27/11/2026', deliveredDate: '28/11/2026', parts: []
+
+      id: &#39;r3&#39;, ticketNo: &#39;#REP-003&#39;, customerName: &#39;أ/ هند المنسي&#39;, customerPhone: &#39;01062929603&#39;,
+
+      deviceType: &#39;لاب توب&#39;, model: &#39;ديل&#39;, accessories: [&#39;شاحن أصلي&#39;], issue: &#39;ويندوز 11&#39;,
+
+      expectedCost: 100, finalPrice: 100, deposit: 0, status: &#39;delivered&#39;,
+
+      date: &#39;27/11/2026&#39;, deliveredDate: &#39;28/11/2026&#39;, parts: []
+
     }
+
   ],
+
   printList: [
-    { id: 'p1', type: 'برنت كت UV', size: 'متر × متر', price: 320, commercialPrice: 250 },
-    { id: 'p2', type: 'بانر عادي', size: 'متر × متر', price: 170, commercialPrice: 120 },
-    { id: 'p3', type: 'فينيل لاصق UV', size: 'متر × متر', price: 220, commercialPrice: 160 },
-    { id: 'p4', type: 'كروت شخصية', size: '1000 كارت سلوفان', price: 450, commercialPrice: 320 }
+
+    { id: &#39;p1&#39;, type: &#39;برنت كت UV&#39;, size: &#39;متر × متر&#39;, price: 320, commercialPrice: 250 },
+
+    { id: &#39;p2&#39;, type: &#39;بانر عادي&#39;, size: &#39;متر × متر&#39;, price: 170, commercialPrice: 120 },
+
+    { id: &#39;p3&#39;, type: &#39;فينيل لاصق UV&#39;, size: &#39;متر × متر&#39;, price: 220, commercialPrice: 160 },
+
+    { id: &#39;p4&#39;, type: &#39;كروت شخصية&#39;, size: &#39;1000 كارت سلوفان&#39;, price: 450, commercialPrice: 320 }
+
   ]
+
 };
+
+
 
 const APPS_SCRIPT_CODE = `// 1) غيّر الرمز السري التالي لأي كلمة سر تختارها لنفسك:
-var MOBILE_SECRET_TOKEN = "baladna2026";
-var FOLDER_NAME = "نسخ احتياطي - مركز بلدنا";
+
+var MOBILE_SECRET_TOKEN = &quot;baladna2026&quot;;
+
+var FOLDER_NAME = &quot;نسخ احتياطي - مركز بلدنا&quot;;
+
+
 
 // يستقبل النسخ الاحتياطي من برنامج الكمبيوتر (لا يتغير أي شيء في الكمبيوتر)
+
 function doPost(e) {
+
   var data = JSON.parse(e.postData.contents);
+
   var folders = DriveApp.getFoldersByName(FOLDER_NAME);
+
   var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(FOLDER_NAME);
-  var fileName = data.fileName || ("نسخة_بلدنا_" + new Date().getTime() + ".json");
-  var file = folder.createFile(fileName, JSON.stringify(data, null, 2), "application/json");
+
+  var fileName = data.fileName || (&quot;نسخة_بلدنا_&quot; + new Date().getTime() + &quot;.json&quot;);
+
+  var file = folder.createFile(fileName, JSON.stringify(data, null, 2), &quot;application/json&quot;);
+
   return ContentService
-    .createTextOutput(JSON.stringify({ status: "success", id: file.getId() }))
+
+    .createTextOutput(JSON.stringify({ status: &quot;success&quot;, id: file.getId() }))
+
     .setMimeType(ContentService.MimeType.JSON);
+
 }
+
+
 
 // يقرأ أحدث نسخة احتياطية لعرضها في تطبيق الموبايل (محمي بالرمز السري)
+
 function doGet(e) {
-  var token = (e && e.parameter && e.parameter.token) ? String(e.parameter.token).trim() : "";
+
+  var token = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.token) ? String(e.parameter.token).trim() : &quot;&quot;;
+
   if (!token || token !== MOBILE_SECRET_TOKEN) {
+
     return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", error: "رمز الدخول غير صحيح" }))
+
+      .createTextOutput(JSON.stringify({ status: &quot;error&quot;, error: &quot;رمز الدخول غير صحيح&quot; }))
+
       .setMimeType(ContentService.MimeType.JSON);
+
   }
+
   var folders = DriveApp.getFoldersByName(FOLDER_NAME);
+
   if (!folders.hasNext()) {
+
     return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", error: "لا يوجد مجلد نسخ احتياطي بعد" }))
+
+      .createTextOutput(JSON.stringify({ status: &quot;error&quot;, error: &quot;لا يوجد مجلد نسخ احتياطي بعد&quot; }))
+
       .setMimeType(ContentService.MimeType.JSON);
+
   }
+
   var folder = folders.next();
+
   var files = folder.getFiles();
+
   var latest = null;
+
   var latestTime = 0;
+
   while (files.hasNext()) {
+
     var f = files.next();
-    if (f.getName().toLowerCase().indexOf(".json") !== -1) {
+
+    if (f.getName().toLowerCase().indexOf(&quot;.json&quot;) !== -1) {
+
       var t = f.getLastUpdated().getTime();
-      if (t > latestTime) { latestTime = t; latest = f; }
+
+      if (t &gt; latestTime) { latestTime = t; latest = f; }
+
     }
+
   }
+
   if (!latest) {
+
     return ContentService
-      .createTextOutput(JSON.stringify({ status: "error", error: "لا توجد ملفات JSON داخل المجلد" }))
+
+      .createTextOutput(JSON.stringify({ status: &quot;error&quot;, error: &quot;لا توجد ملفات JSON داخل المجلد&quot; }))
+
       .setMimeType(ContentService.MimeType.JSON);
+
   }
-  var raw = latest.getBlob().getDataAsString("UTF-8");
+
+  var raw = latest.getBlob().getDataAsString(&quot;UTF-8&quot;);
+
   return ContentService.createTextOutput(raw).setMimeType(ContentService.MimeType.JSON);
+
 }`;
 
+
+
 let state = {
-  tab: 'dashboard',
-  custSub: 'active',
-  repairSub: 'active',
-  partnerSub: 'print',
-  search: '',
+
+  tab: &#39;dashboard&#39;,
+
+  custSub: &#39;active&#39;,
+
+  repairSub: &#39;active&#39;,
+
+  partnerSub: &#39;print&#39;,
+
+  search: &#39;&#39;,
+
   showCommercial: false,
+
   cfg: loadCfg(),
+
   data: loadData()
+
 };
 
+
+
 function loadCfg() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_CFG_KEY) || '{}'); } catch { return {}; }
+
+  try { return JSON.parse(localStorage.getItem(STORAGE_CFG_KEY) || &#39;{}&#39;); } catch { return {}; }
+
 }
+
 function saveCfg() {
+
   try { localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(state.cfg)); } catch {}
+
 }
+
 function loadData() {
+
   try {
+
     const raw = localStorage.getItem(STORAGE_DATA_KEY);
+
     if (raw) {
+
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') return parsed;
+
+      if (parsed &amp;&amp; typeof parsed === &#39;object&#39;) return parsed;
+
     }
+
   } catch {}
+
   return DEMO_DATA;
+
 }
+
 function saveData(d) {
+
   state.data = d;
+
   try { localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(d)); } catch {}
+
 }
+
+
 
 function roundMoney(v) { return Math.round((Number(v) || 0) * 100) / 100; }
+
 function fmtMoney(v) {
-  return roundMoney(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ج.م';
+
+  return roundMoney(v).toLocaleString(&#39;en-US&#39;, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + &#39; ج.م&#39;;
+
 }
+
 function esc(s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  return String(s == null ? &#39;&#39; : s)
+
+    .replace(/&amp;/g, &#39;&amp;amp;&#39;).replace(/&lt;/g, &#39;&amp;lt;&#39;).replace(/&gt;/g, &#39;&amp;gt;&#39;).replace(/&quot;/g, &#39;&amp;quot;&#39;);
+
 }
+
 function fmtWaPhone(raw) {
-  let d = String(raw || '').replace(/\D/g, '');
-  if (d.startsWith('00')) d = d.slice(2);
-  if (d.startsWith('01') && d.length === 11) d = '2' + d;
-  else if (d.length === 10 && d.startsWith('1')) d = '20' + d;
+
+  let d = String(raw || &#39;&#39;).replace(/\D/g, &#39;&#39;);
+
+  if (d.startsWith(&#39;00&#39;)) d = d.slice(2);
+
+  if (d.startsWith(&#39;01&#39;) &amp;&amp; d.length === 11) d = &#39;2&#39; + d;
+
+  else if (d.length === 10 &amp;&amp; d.startsWith(&#39;1&#39;)) d = &#39;20&#39; + d;
+
   return d;
+
 }
+
 function openWa(phone, msg) {
+
   const intl = fmtWaPhone(phone);
-  if (!intl) { showToast('لا يوجد رقم هاتف مسجل لهذا الحساب', true); return; }
-  window.open('https://wa.me/' + intl + '?text=' + encodeURIComponent(msg), '_blank');
+
+  if (!intl) { showToast(&#39;لا يوجد رقم هاتف مسجل لهذا الحساب&#39;, true); return; }
+
+  window.open(&#39;https://wa.me/&#39; + intl + &#39;?text=&#39; + encodeURIComponent(msg), &#39;_blank&#39;);
+
 }
+
 function showToast(msg, isErr) {
-  const el = document.getElementById('toast');
+
+  const el = document.getElementById(&#39;toast&#39;);
+
   el.textContent = msg;
-  el.className = 'toast show' + (isErr ? ' err' : '');
+
+  el.className = &#39;toast show&#39; + (isErr ? &#39; err&#39; : &#39;&#39;);
+
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { el.className = 'toast'; }, 3200);
+
+  showToast._t = setTimeout(() =&gt; { el.className = &#39;toast&#39;; }, 3200);
+
 }
+
+
 
 function getRepairPartsCost(r) {
-  return roundMoney((r.parts || []).reduce((s, p) => s + (parseFloat(p.cost) || 0), 0));
+
+  return roundMoney((r.parts || []).reduce((s, p) =&gt; s + (parseFloat(p.cost) || 0), 0));
+
 }
+
 function getRepairFinalPrice(r) {
-  if (r.finalPrice !== '' && r.finalPrice !== null && r.finalPrice !== undefined && Number.isFinite(parseFloat(r.finalPrice)) && parseFloat(r.finalPrice) >= 0) {
+
+  if (r.finalPrice !== &#39;&#39; &amp;&amp; r.finalPrice !== null &amp;&amp; r.finalPrice !== undefined &amp;&amp; Number.isFinite(parseFloat(r.finalPrice)) &amp;&amp; parseFloat(r.finalPrice) &gt;= 0) {
+
     return roundMoney(parseFloat(r.finalPrice));
+
   }
+
   return roundMoney(parseFloat(r.expectedCost) || 0);
+
 }
+
 function getRepairRemaining(r) {
-  if (r.status === 'delivered' || r.deliveredAt || r.deliveredDate) return 0;
+
+  if (r.status === &#39;delivered&#39; || r.deliveredAt || r.deliveredDate) return 0;
+
   return roundMoney(Math.max(0, getRepairFinalPrice(r) - (parseFloat(r.deposit) || 0)));
+
 }
+
 function getRepairProfit(r) {
+
   return roundMoney(getRepairFinalPrice(r) - getRepairPartsCost(r));
+
 }
+
 function repairStatusLabel(st) {
+
   const map = {
-    checking: ['قيد الفحص', 'b-blue'],
-    in_progress: ['جاري الإصلاح', 'b-amber'],
-    ready: ['جاهز للاستلام', 'b-green'],
-    delivered: ['تم التسليم', 'b-green'],
-    rejected: ['مرفوضة صيانة', 'b-red'],
-    unrepaired: ['مرفوضة صيانة', 'b-red'],
-    waiting_parts: ['بانتظار قطعة', 'b-amber']
+
+    checking: [&#39;قيد الفحص&#39;, &#39;b-blue&#39;],
+
+    in_progress: [&#39;جاري الإصلاح&#39;, &#39;b-amber&#39;],
+
+    ready: [&#39;جاهز للاستلام&#39;, &#39;b-green&#39;],
+
+    delivered: [&#39;تم التسليم&#39;, &#39;b-green&#39;],
+
+    rejected: [&#39;مرفوضة صيانة&#39;, &#39;b-red&#39;],
+
+    unrepaired: [&#39;مرفوضة صيانة&#39;, &#39;b-red&#39;],
+
+    waiting_parts: [&#39;بانتظار قطعة&#39;, &#39;b-amber&#39;]
+
   };
-  return map[st] || [st || 'قيد الفحص', 'b-blue'];
+
+  return map[st] || [st || &#39;قيد الفحص&#39;, &#39;b-blue&#39;];
+
 }
+
+
 
 function switchTab(t) {
+
   state.tab = t;
-  state.search = '';
-  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+
+  state.search = &#39;&#39;;
+
+  document.querySelectorAll(&#39;.bnav-btn&#39;).forEach(b =&gt; b.classList.toggle(&#39;active&#39;, b.dataset.tab === t));
+
   render();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  window.scrollTo({ top: 0, behavior: &#39;instant&#39; });
+
 }
+
+
 
 function updateHeader() {
+
   const d = state.data || {};
-  document.getElementById('hdrShopName').textContent = d.shopName || 'مركز بلدنا';
-  const dot = document.getElementById('hdrDot');
-  const txt = document.getElementById('hdrSyncTime');
-  const bar = document.getElementById('demoBar');
+
+  document.getElementById(&#39;hdrShopName&#39;).textContent = d.shopName || &#39;مركز بلدنا&#39;;
+
+  const dot = document.getElementById(&#39;hdrDot&#39;);
+
+  const txt = document.getElementById(&#39;hdrSyncTime&#39;);
+
+  const bar = document.getElementById(&#39;demoBar&#39;);
+
   if (d.isDemo) {
-    dot.className = 'status-dot demo';
-    txt.textContent = 'وضع المعاينة التجريبي';
-    bar.style.display = 'flex';
+
+    dot.className = &#39;status-dot demo&#39;;
+
+    txt.textContent = &#39;وضع المعاينة التجريبي&#39;;
+
+    bar.style.display = &#39;flex&#39;;
+
   } else {
-    dot.className = 'status-dot';
-    txt.textContent = 'آخر نسخة: ' + (d.backupDate || state.cfg.lastSync || 'محدّث');
-    bar.style.display = 'none';
+
+    dot.className = &#39;status-dot&#39;;
+
+    txt.textContent = &#39;آخر نسخة: &#39; + (d.backupDate || state.cfg.lastSync || &#39;محدّث&#39;);
+
+    bar.style.display = &#39;none&#39;;
+
   }
+
 }
+
+
 
 function renderDashboard() {
+
   const d = state.data;
+
   const sales = d.sales || [];
+
   const expenses = d.expenses || [];
+
   const collections = d.collections || [];
+
   const supplierPayments = d.supplierPayments || [];
+
   const debts = d.debts || [];
+
   const repairs = d.repairs || [];
 
-  const totalSales = roundMoney(sales.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const cashSales = roundMoney(sales.filter(s => s.paymentType !== 'credit' && !String(s.desc || '').startsWith('آجل:')).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const totalExpenses = roundMoney(expenses.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const totalCollections = roundMoney(collections.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const totalSupplierPayments = roundMoney(supplierPayments.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
+
+
+  const totalSales = roundMoney(sales.reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const cashSales = roundMoney(sales.filter(s =&gt; s.paymentType !== &#39;credit&#39; &amp;&amp; !String(s.desc || &#39;&#39;).startsWith(&#39;آجل:&#39;)).reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const totalExpenses = roundMoney(expenses.reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const totalCollections = roundMoney(collections.reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const totalSupplierPayments = roundMoney(supplierPayments.reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
   const cashMovement = roundMoney(cashSales + totalCollections - totalExpenses - totalSupplierPayments);
 
-  const totalDebtors = roundMoney(debts.filter(x => x.type === 'debtor').reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const printCreditors = roundMoney(debts.filter(x => x.type === 'creditor' && x.partnerGroup !== 'repair').reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const repairCreditors = roundMoney(debts.filter(x => x.type === 'creditor' && x.partnerGroup === 'repair').reduce((s, x) => s + (parseFloat(x.amount) || 0), 0));
-  const activeRepairs = repairs.filter(r => r.status !== 'delivered' && r.status !== 'rejected' && r.status !== 'unrepaired');
-  const repairProfit = roundMoney(repairs.filter(r => r.status === 'delivered').reduce((s, r) => s + getRepairProfit(r), 0));
+
+
+  const totalDebtors = roundMoney(debts.filter(x =&gt; x.type === &#39;debtor&#39;).reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const printCreditors = roundMoney(debts.filter(x =&gt; x.type === &#39;creditor&#39; &amp;&amp; x.partnerGroup !== &#39;repair&#39;).reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const repairCreditors = roundMoney(debts.filter(x =&gt; x.type === &#39;creditor&#39; &amp;&amp; x.partnerGroup === &#39;repair&#39;).reduce((s, x) =&gt; s + (parseFloat(x.amount) || 0), 0));
+
+  const activeRepairs = repairs.filter(r =&gt; r.status !== &#39;delivered&#39; &amp;&amp; r.status !== &#39;rejected&#39; &amp;&amp; r.status !== &#39;unrepaired&#39;);
+
+  const repairProfit = roundMoney(repairs.filter(r =&gt; r.status === &#39;delivered&#39;).reduce((s, r) =&gt; s + getRepairProfit(r), 0));
+
+
 
   const recentSales = sales.slice(0, 5);
-  return `
-    <div class="kpi-grid">
-      <div class="kpi amber" onclick="switchTab('customers')" style="cursor:pointer;">
-        <div class="lbl">ديون العملاء لنا</div>
-        <div class="val c-gold">${fmtMoney(totalDebtors)}</div>
-        <div class="sub">${debts.filter(x => x.type === 'debtor' && (parseFloat(x.amount)||0) > 0).length} عميل نشط</div>
-      </div>
-      <div class="kpi purple" onclick="switchTab('partners')" style="cursor:pointer;">
-        <div class="lbl">مستحقات التجار والمهندسين</div>
-        <div class="val c-purple">${fmtMoney(printCreditors + repairCreditors)}</div>
-        <div class="sub">مطبعة: ${fmtMoney(printCreditors)}</div>
-      </div>
-      <div class="kpi emerald" onclick="switchTab('repairs')" style="cursor:pointer;">
-        <div class="lbl">أجهزة الصيانة بالمركز</div>
-        <div class="val c-mint">${activeRepairs.length} جهاز</div>
-        <div class="sub">أرباح المسلّم: ${fmtMoney(repairProfit)}</div>
-      </div>
-      <div class="kpi sky">
-        <div class="lbl">إجمالي المبيعات</div>
-        <div class="val c-sky">${fmtMoney(totalSales)}</div>
-        <div class="sub">التحصيلات: ${fmtMoney(totalCollections)}</div>
-      </div>
-      <div class="kpi red">
-        <div class="lbl">إجمالي المصروفات</div>
-        <div class="val c-red">${fmtMoney(totalExpenses)}</div>
-        <div class="sub">دفعات التجار: ${fmtMoney(totalSupplierPayments)}</div>
-      </div>
-      <div class="kpi emerald">
-        <div class="lbl">صافي حركة الدرج</div>
-        <div class="val ${cashMovement >= 0 ? 'c-mint' : 'c-red'}">${fmtMoney(cashMovement)}</div>
-        <div class="sub">متابعة فقط (قراءة)</div>
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>🕒 آخر 5 مبيعات مسجلة</span>
-        <span class="badge b-blue">${sales.length} عملية</span>
-      </div>
-      ${recentSales.length ? recentSales.map(s => `
-        <div class="log-row">
-          <div>
-            <div style="font-weight:800; font-size:13px;">${esc(s.desc)}</div>
-            <div class="item-meta">${esc(s.date || '')}${s.customerName ? ' • ' + esc(s.customerName) : ''}</div>
-          </div>
-          <div class="item-money c-mint" style="font-size:13.5px;">${fmtMoney(s.amount)}</div>
-        </div>
-      `).join('') : '<div class="empty">لا توجد مبيعات مسجلة</div>'}
-    </div>
+  return `
+
+    &lt;div class=&quot;kpi-grid&quot;&gt;
+
+      &lt;div class=&quot;kpi amber&quot; onclick=&quot;switchTab(&#39;customers&#39;)&quot; style=&quot;cursor:pointer;&quot;&gt;
+
+        &lt;div class=&quot;lbl&quot;&gt;ديون العملاء لنا&lt;/div&gt;
+
+        &lt;div class=&quot;val c-gold&quot;&gt;${fmtMoney(totalDebtors)}&lt;/div&gt;
+
+        &lt;div class=&quot;sub&quot;&gt;${debts.filter(x =&gt; x.type === &#39;debtor&#39; &amp;&amp; (parseFloat(x.amount)||0) &gt; 0).length} عميل نشط&lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi purple&quot; onclick=&quot;switchTab(&#39;partners&#39;)&quot; style=&quot;cursor:pointer;&quot;&gt;
+
+        &lt;div class=&quot;lbl&quot;&gt;مستحقات التجار والمهندسين&lt;/div&gt;
+
+        &lt;div class=&quot;val c-purple&quot;&gt;${fmtMoney(printCreditors + repairCreditors)}&lt;/div&gt;
+
+        &lt;div class=&quot;sub&quot;&gt;مطبعة: ${fmtMoney(printCreditors)}&lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi emerald&quot; onclick=&quot;switchTab(&#39;repairs&#39;)&quot; style=&quot;cursor:pointer;&quot;&gt;
+
+        &lt;div class=&quot;lbl&quot;&gt;أجهزة الصيانة بالمركز&lt;/div&gt;
+
+        &lt;div class=&quot;val c-mint&quot;&gt;${activeRepairs.length} جهاز&lt;/div&gt;
+
+        &lt;div class=&quot;sub&quot;&gt;أرباح المسلّم: ${fmtMoney(repairProfit)}&lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi sky&quot;&gt;
+
+        &lt;div class=&quot;lbl&quot;&gt;إجمالي المبيعات&lt;/div&gt;
+
+        &lt;div class=&quot;val c-sky&quot;&gt;${fmtMoney(totalSales)}&lt;/div&gt;
+
+        &lt;div class=&quot;sub&quot;&gt;التحصيلات: ${fmtMoney(totalCollections)}&lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi red&quot;&gt;
+
+        &lt;div class=&quot;lbl&quot;&gt;إجمالي المصروفات&lt;/div&gt;
+
+        &lt;div class=&quot;val c-red&quot;&gt;${fmtMoney(totalExpenses)}&lt;/div&gt;
+
+        &lt;div class=&quot;sub&quot;&gt;دفعات التجار: ${fmtMoney(totalSupplierPayments)}&lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class=&quot;kpi emerald&quot;&gt;
+
+        &lt;div class=&quot;lbl&quot;&gt;صافي حركة الدرج&lt;/div&gt;
+
+        &lt;div class=&quot;val ${cashMovement &gt;= 0 ? &#39;c-mint&#39; : &#39;c-red&#39;}&quot;&gt;${fmtMoney(cashMovement)}&lt;/div&gt;
+
+        &lt;div class=&quot;sub&quot;&gt;متابعة فقط (قراءة)&lt;/div&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+
+
+    &lt;div class=&quot;card&quot;&gt;
+
+      &lt;div class=&quot;card-title&quot;&gt;
+
+        &lt;span&gt;🕒 آخر 5 مبيعات مسجلة&lt;/span&gt;
+
+        &lt;span class=&quot;badge b-blue&quot;&gt;${sales.length} عملية&lt;/span&gt;
+
+      &lt;/div&gt;
+
+      ${recentSales.length ? recentSales.map(s =&gt; `
+
+        &lt;div class=&quot;log-row&quot;&gt;
+
+          &lt;div&gt;
+
+            &lt;div style=&quot;font-weight:800; font-size:13px;&quot;&gt;${esc(s.desc)}&lt;/div&gt;
+
+            &lt;div class=&quot;item-meta&quot;&gt;${esc(s.date || &#39;&#39;)}${s.customerName ? &#39; • &#39; + esc(s.customerName) : &#39;&#39;}&lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;item-money c-mint&quot; style=&quot;font-size:13.5px;&quot;&gt;${fmtMoney(s.amount)}&lt;/div&gt;
+
+        &lt;/div&gt;
+
+      `).join(&#39;&#39;) : &#39;&lt;div class=&quot;empty&quot;&gt;لا توجد مبيعات مسجلة&lt;/div&gt;&#39;}
+
+    &lt;/div&gt;
+
   `;
+
 }
+
+
 
 function renderCustomers() {
+
   const q = state.search.trim().toLowerCase();
-  const all = (state.data.debts || []).filter(x => x.type === 'debtor');
-  const active = all.filter(x => (parseFloat(x.amount) || 0) > 0);
-  const paid = all.filter(x => (parseFloat(x.amount) || 0) <= 0);
-  const list = (state.custSub === 'active' ? active : paid).filter(x =>
-    !q || (x.name || '').toLowerCase().includes(q) || (x.phone || '').includes(q)
+
+  const all = (state.data.debts || []).filter(x =&gt; x.type === &#39;debtor&#39;);
+
+  const active = all.filter(x =&gt; (parseFloat(x.amount) || 0) &gt; 0);
+
+  const paid = all.filter(x =&gt; (parseFloat(x.amount) || 0) &lt;= 0);
+
+  const list = (state.custSub === &#39;active&#39; ? active : paid).filter(x =&gt;
+
+    !q || (x.name || &#39;&#39;).toLowerCase().includes(q) || (x.phone || &#39;&#39;).includes(q)
+
   );
 
+
+
   return `
-    <input class="search-box" type="search" value="${esc(state.search)}" oninput="state.search=this.value; render();" placeholder="🔍 بحث باسم العميل أو رقم الهاتف..." />
-    <div class="sub-tabs">
-      <button class="sub-tab ${state.custSub==='active'?'active':''}" onclick="state.custSub='active'; render();">عليهم رصيد (${active.length})</button>
-      <button class="sub-tab ${state.custSub==='paid'?'active':''}" onclick="state.custSub='paid'; render();">المسددين (${paid.length})</button>
-    </div>
-    ${list.length ? list.map(c => `
-      <div class="item-card ${c.amount > 0 ? 'amber-bar' : 'green-bar'}">
-        <div class="item-top">
-          <div>
-            <div class="item-name">${esc(c.name)}</div>
-            <div class="item-meta">📞 ${esc(c.phone || 'غير مسجل')} • ${esc(c.date || '')}</div>
-          </div>
-          <div class="item-money ${c.amount > 0 ? 'c-gold' : 'c-mint'}">${fmtMoney(c.amount)}</div>
-        </div>
-        <div class="item-actions">
-          <button class="btn btn-wa" onclick="sendCustomerWa('${esc(c.id)}', false)">💬 مطالبة واتساب</button>
-          <button class="btn btn-blue" onclick="openStatement('${esc(c.id)}')">📄 كشف الحساب (${(c.history||[]).length})</button>
-        </div>
-      </div>
-    `).join('') : '<div class="empty">لا يوجد عملاء مطابقون للبحث</div>'}
+
+    &lt;input class=&quot;search-box&quot; type=&quot;search&quot; value=&quot;${esc(state.search)}&quot; oninput=&quot;state.search=this.value; render();&quot; placeholder=&quot;🔍 بحث باسم العميل أو رقم الهاتف...&quot; /&gt;
+
+    &lt;div class=&quot;sub-tabs&quot;&gt;
+
+      &lt;button class=&quot;sub-tab ${state.custSub===&#39;active&#39;?&#39;active&#39;:&#39;&#39;}&quot; onclick=&quot;state.custSub=&#39;active&#39;; render();&quot;&gt;عليهم رصيد (${active.length})&lt;/button&gt;
+
+      &lt;button class=&quot;sub-tab ${state.custSub===&#39;paid&#39;?&#39;active&#39;:&#39;&#39;}&quot; onclick=&quot;state.custSub=&#39;paid&#39;; render();&quot;&gt;المسددين (${paid.length})&lt;/button&gt;
+
+    &lt;/div&gt;
+
+    ${list.length ? list.map(c =&gt; `
+
+      &lt;div class=&quot;item-card ${c.amount &gt; 0 ? &#39;amber-bar&#39; : &#39;green-bar&#39;}&quot;&gt;
+
+        &lt;div class=&quot;item-top&quot;&gt;
+
+          &lt;div&gt;
+
+            &lt;div class=&quot;item-name&quot;&gt;${esc(c.name)}&lt;/div&gt;
+
+            &lt;div class=&quot;item-meta&quot;&gt;📞 ${esc(c.phone || &#39;غير مسجل&#39;)} • ${esc(c.date || &#39;&#39;)}&lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;item-money ${c.amount &gt; 0 ? &#39;c-gold&#39; : &#39;c-mint&#39;}&quot;&gt;${fmtMoney(c.amount)}&lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;item-actions&quot;&gt;
+
+          &lt;button class=&quot;btn btn-wa&quot; onclick=&quot;sendCustomerWa(&#39;${esc(c.id)}&#39;, false)&quot;&gt;💬 مطالبة واتساب&lt;/button&gt;
+
+          &lt;button class=&quot;btn btn-blue&quot; onclick=&quot;openStatement(&#39;${esc(c.id)}&#39;)&quot;&gt;📄 كشف الحساب (${(c.history||[]).length})&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    `).join(&#39;&#39;) : &#39;&lt;div class=&quot;empty&quot;&gt;لا يوجد عملاء مطابقون للبحث&lt;/div&gt;&#39;}
+
   `;
+
 }
+
+
 
 function renderRepairs() {
+
   const q = state.search.trim().toLowerCase();
+
   const all = state.data.repairs || [];
-  const active = all.filter(r => r.status !== 'delivered' && r.status !== 'rejected' && r.status !== 'unrepaired');
-  const archived = all.filter(r => r.status === 'delivered' || r.status === 'rejected' || r.status === 'unrepaired');
-  const list = (state.repairSub === 'active' ? active : archived).filter(r =>
-    !q || [r.ticketNo, r.customerName, r.customerPhone, r.model, r.issue].join(' ').toLowerCase().includes(q)
+
+  const active = all.filter(r =&gt; r.status !== &#39;delivered&#39; &amp;&amp; r.status !== &#39;rejected&#39; &amp;&amp; r.status !== &#39;unrepaired&#39;);
+
+  const archived = all.filter(r =&gt; r.status === &#39;delivered&#39; || r.status === &#39;rejected&#39; || r.status === &#39;unrepaired&#39;);
+
+  const list = (state.repairSub === &#39;active&#39; ? active : archived).filter(r =&gt;
+
+    !q || [r.ticketNo, r.customerName, r.customerPhone, r.model, r.issue].join(&#39; &#39;).toLowerCase().includes(q)
+
   );
 
+
+
   return `
-    <input class="search-box" type="search" value="${esc(state.search)}" oninput="state.search=this.value; render();" placeholder="🔍 بحث برقم التذكرة / العميل / الموديل / العطل..." />
-    <div class="sub-tabs">
-      <button class="sub-tab ${state.repairSub==='active'?'active':''}" onclick="state.repairSub='active'; render();">بالمركز حالياً (${active.length})</button>
-      <button class="sub-tab ${state.repairSub==='archived'?'active':''}" onclick="state.repairSub='archived'; render();">المسلّمة والمرفوضة (${archived.length})</button>
-    </div>
-    ${list.length ? list.map(r => {
+
+    &lt;input class=&quot;search-box&quot; type=&quot;search&quot; value=&quot;${esc(state.search)}&quot; oninput=&quot;state.search=this.value; render();&quot; placeholder=&quot;🔍 بحث برقم التذكرة / العميل / الموديل / العطل...&quot; /&gt;
+
+    &lt;div class=&quot;sub-tabs&quot;&gt;
+
+      &lt;button class=&quot;sub-tab ${state.repairSub===&#39;active&#39;?&#39;active&#39;:&#39;&#39;}&quot; onclick=&quot;state.repairSub=&#39;active&#39;; render();&quot;&gt;بالمركز حالياً (${active.length})&lt;/button&gt;
+
+      &lt;button class=&quot;sub-tab ${state.repairSub===&#39;archived&#39;?&#39;active&#39;:&#39;&#39;}&quot; onclick=&quot;state.repairSub=&#39;archived&#39;; render();&quot;&gt;المسلّمة والمرفوضة (${archived.length})&lt;/button&gt;
+
+    &lt;/div&gt;
+
+    ${list.length ? list.map(r =&gt; {
+
       const [stText, stCls] = repairStatusLabel(r.status);
+
       const finalP = getRepairFinalPrice(r);
+
       const rem = getRepairRemaining(r);
+
       const prof = getRepairProfit(r);
-      const acc = Array.isArray(r.accessories) && r.accessories.length ? r.accessories.join('، ') : 'بدون ملحقات';
+
+      const acc = Array.isArray(r.accessories) &amp;&amp; r.accessories.length ? r.accessories.join(&#39;، &#39;) : &#39;بدون ملحقات&#39;;
+
       return `
-        <div class="item-card ${r.status==='rejected'||r.status==='unrepaired' ? 'red-bar' : (r.status==='ready'||r.status==='delivered' ? 'green-bar' : '')}">
-          <div class="item-top">
-            <div>
-              <div class="item-name"><span class="c-gold">${esc(r.ticketNo || '')}</span> — ${esc(r.customerName)}</div>
-              <div class="item-meta">💻 ${esc(r.deviceType || '')} ${esc(r.model || '')} • ${esc(acc)}</div>
-            </div>
-            <span class="badge ${stCls}">${stText}</span>
-          </div>
-          <div style="margin-top:8px; font-size:12.5px; color:#e2e8f0;">🔧 <strong>العطل:</strong> ${esc(r.issue || '')}</div>
-          ${(r.parts && r.parts.length) ? `<div class="item-meta" style="color:#fde68a; margin-top:4px;">قطع غيار: ${r.parts.map(p => esc(p.name) + ' (' + fmtMoney(p.cost) + ')').join(' + ')}</div>` : ''}
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:12px;">
-            <span>المطلوب: <strong>${fmtMoney(finalP)}</strong></span>
-            <span>عربون: <strong class="c-mint">${fmtMoney(r.deposit || 0)}</strong></span>
-            <span>متبقي: <strong class="c-red">${fmtMoney(rem)}</strong></span>
-            <span>الربح: <strong class="c-mint">${fmtMoney(prof)}</strong></span>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-wa" onclick="sendRepairWa('${esc(r.id)}')">💬 إبلاغ العميل واتساب</button>
-          </div>
-        </div>
+
+        &lt;div class=&quot;item-card ${r.status===&#39;rejected&#39;||r.status===&#39;unrepaired&#39; ? &#39;red-bar&#39; : (r.status===&#39;ready&#39;||r.status===&#39;delivered&#39; ? &#39;green-bar&#39; : &#39;&#39;)}&quot;&gt;
+
+          &lt;div class=&quot;item-top&quot;&gt;
+
+            &lt;div&gt;
+
+              &lt;div class=&quot;item-name&quot;&gt;&lt;span class=&quot;c-gold&quot;&gt;${esc(r.ticketNo || &#39;&#39;)}&lt;/span&gt; — ${esc(r.customerName)}&lt;/div&gt;
+
+              &lt;div class=&quot;item-meta&quot;&gt;💻 ${esc(r.deviceType || &#39;&#39;)} ${esc(r.model || &#39;&#39;)} • ${esc(acc)}&lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;span class=&quot;badge ${stCls}&quot;&gt;${stText}&lt;/span&gt;
+
+          &lt;/div&gt;
+
+          &lt;div style=&quot;margin-top:8px; font-size:12.5px; color:#e2e8f0;&quot;&gt;🔧 &lt;strong&gt;العطل:&lt;/strong&gt; ${esc(r.issue || &#39;&#39;)}&lt;/div&gt;
+
+          ${(r.parts &amp;&amp; r.parts.length) ? `&lt;div class=&quot;item-meta&quot; style=&quot;color:#fde68a; margin-top:4px;&quot;&gt;قطع غيار: ${r.parts.map(p =&gt; esc(p.name) + &#39; (&#39; + fmtMoney(p.cost) + &#39;)&#39;).join(&#39; + &#39;)}&lt;/div&gt;` : &#39;&#39;}
+
+          &lt;div style=&quot;display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:12px;&quot;&gt;
+
+            &lt;span&gt;المطلوب: &lt;strong&gt;${fmtMoney(finalP)}&lt;/strong&gt;&lt;/span&gt;
+
+            &lt;span&gt;عربون: &lt;strong class=&quot;c-mint&quot;&gt;${fmtMoney(r.deposit || 0)}&lt;/strong&gt;&lt;/span&gt;
+
+            &lt;span&gt;متبقي: &lt;strong class=&quot;c-red&quot;&gt;${fmtMoney(rem)}&lt;/strong&gt;&lt;/span&gt;
+
+            &lt;span&gt;الربح: &lt;strong class=&quot;c-mint&quot;&gt;${fmtMoney(prof)}&lt;/strong&gt;&lt;/span&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;item-actions&quot;&gt;
+
+            &lt;button class=&quot;btn btn-wa&quot; onclick=&quot;sendRepairWa(&#39;${esc(r.id)}&#39;)&quot;&gt;💬 إبلاغ العميل واتساب&lt;/button&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
       `;
-    }).join('') : '<div class="empty">لا توجد تذاكر صيانة مطابقة</div>'}
+
+    }).join(&#39;&#39;) : &#39;&lt;div class=&quot;empty&quot;&gt;لا توجد تذاكر صيانة مطابقة&lt;/div&gt;&#39;}
+
   `;
+
 }
+
+
 
 function renderPartners() {
+
   const q = state.search.trim().toLowerCase();
-  const all = (state.data.debts || []).filter(x => x.type === 'creditor');
-  const printMerch = all.filter(x => x.partnerGroup !== 'repair');
-  const repairPart = all.filter(x => x.partnerGroup === 'repair');
-  const list = (state.partnerSub === 'print' ? printMerch : repairPart).filter(x =>
-    !q || (x.name || '').toLowerCase().includes(q) || (x.phone || '').includes(q)
+
+  const all = (state.data.debts || []).filter(x =&gt; x.type === &#39;creditor&#39;);
+
+  const printMerch = all.filter(x =&gt; x.partnerGroup !== &#39;repair&#39;);
+
+  const repairPart = all.filter(x =&gt; x.partnerGroup === &#39;repair&#39;);
+
+  const list = (state.partnerSub === &#39;print&#39; ? printMerch : repairPart).filter(x =&gt;
+
+    !q || (x.name || &#39;&#39;).toLowerCase().includes(q) || (x.phone || &#39;&#39;).includes(q)
+
   );
 
+
+
   return `
-    <input class="search-box" type="search" value="${esc(state.search)}" oninput="state.search=this.value; render();" placeholder="🔍 بحث باسم التاجر أو مهندس الصيانة..." />
-    <div class="sub-tabs">
-      <button class="sub-tab ${state.partnerSub==='print'?'active':''}" onclick="state.partnerSub='print'; render();">تجار المطبعة (${printMerch.length})</button>
-      <button class="sub-tab ${state.partnerSub==='repair'?'active':''}" onclick="state.partnerSub='repair'; render();">مهندسين وتجار الصيانة (${repairPart.length})</button>
-    </div>
-    ${list.length ? list.map(p => {
-      const roleBadge = p.partnerGroup === 'repair'
-        ? (p.partnerRole === 'parts_merchant' ? '<span class="badge b-amber">تاجر قطع غيار</span>' : '<span class="badge b-blue">مهندس صيانة</span>')
-        : '<span class="badge b-purple">تاجر مطبعة</span>';
+
+    &lt;input class=&quot;search-box&quot; type=&quot;search&quot; value=&quot;${esc(state.search)}&quot; oninput=&quot;state.search=this.value; render();&quot; placeholder=&quot;🔍 بحث باسم التاجر أو مهندس الصيانة...&quot; /&gt;
+
+    &lt;div class=&quot;sub-tabs&quot;&gt;
+
+      &lt;button class=&quot;sub-tab ${state.partnerSub===&#39;print&#39;?&#39;active&#39;:&#39;&#39;}&quot; onclick=&quot;state.partnerSub=&#39;print&#39;; render();&quot;&gt;تجار المطبعة (${printMerch.length})&lt;/button&gt;
+
+      &lt;button class=&quot;sub-tab ${state.partnerSub===&#39;repair&#39;?&#39;active&#39;:&#39;&#39;}&quot; onclick=&quot;state.partnerSub=&#39;repair&#39;; render();&quot;&gt;مهندسين وتجار الصيانة (${repairPart.length})&lt;/button&gt;
+
+    &lt;/div&gt;
+
+    ${list.length ? list.map(p =&gt; {
+
+      const roleBadge = p.partnerGroup === &#39;repair&#39;
+
+        ? (p.partnerRole === &#39;parts_merchant&#39; ? &#39;&lt;span class=&quot;badge b-amber&quot;&gt;تاجر قطع غيار&lt;/span&gt;&#39; : &#39;&lt;span class=&quot;badge b-blue&quot;&gt;مهندس صيانة&lt;/span&gt;&#39;)
+
+        : &#39;&lt;span class=&quot;badge b-purple&quot;&gt;تاجر مطبعة&lt;/span&gt;&#39;;
+
       return `
-        <div class="item-card purple-bar">
-          <div class="item-top">
-            <div>
-              <div class="item-name">${esc(p.name)} ${roleBadge}</div>
-              <div class="item-meta">📞 ${esc(p.phone || 'غير مسجل')} • ${esc(p.date || '')}</div>
-            </div>
-            <div class="item-money ${p.amount > 0 ? 'c-purple' : 'c-mint'}">${fmtMoney(p.amount)}</div>
-          </div>
-          <div class="item-actions">
-            <button class="btn btn-wa" onclick="sendCustomerWa('${esc(p.id)}', true)">💬 كشف واتساب</button>
-            <button class="btn btn-blue" onclick="openStatement('${esc(p.id)}')">📄 كشف الحساب (${(p.history||[]).length})</button>
-          </div>
-        </div>
+
+        &lt;div class=&quot;item-card purple-bar&quot;&gt;
+
+          &lt;div class=&quot;item-top&quot;&gt;
+
+            &lt;div&gt;
+
+              &lt;div class=&quot;item-name&quot;&gt;${esc(p.name)} ${roleBadge}&lt;/div&gt;
+
+              &lt;div class=&quot;item-meta&quot;&gt;📞 ${esc(p.phone || &#39;غير مسجل&#39;)} • ${esc(p.date || &#39;&#39;)}&lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;div class=&quot;item-money ${p.amount &gt; 0 ? &#39;c-purple&#39; : &#39;c-mint&#39;}&quot;&gt;${fmtMoney(p.amount)}&lt;/div&gt;
+
+          &lt;/div&gt;
+
+          &lt;div class=&quot;item-actions&quot;&gt;
+
+            &lt;button class=&quot;btn btn-wa&quot; onclick=&quot;sendCustomerWa(&#39;${esc(p.id)}&#39;, true)&quot;&gt;💬 كشف واتساب&lt;/button&gt;
+
+            &lt;button class=&quot;btn btn-blue&quot; onclick=&quot;openStatement(&#39;${esc(p.id)}&#39;)&quot;&gt;📄 كشف الحساب (${(p.history||[]).length})&lt;/button&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
       `;
-    }).join('') : '<div class="empty">لا توجد حسابات مطابقة</div>'}
+
+    }).join(&#39;&#39;) : &#39;&lt;div class=&quot;empty&quot;&gt;لا توجد حسابات مطابقة&lt;/div&gt;&#39;}
+
   `;
+
 }
+
+
 
 function renderPrints() {
+
   const q = state.search.trim().toLowerCase();
-  const list = (state.data.printList || []).filter(i =>
-    !q || ((i.type || '') + ' ' + (i.size || '')).toLowerCase().includes(q)
+
+  const list = (state.data.printList || []).filter(i =&gt;
+
+    !q || ((i.type || &#39;&#39;) + &#39; &#39; + (i.size || &#39;&#39;)).toLowerCase().includes(q)
+
   );
+
   return `
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <input class="search-box" style="margin-bottom:0; flex:1;" type="search" value="${esc(state.search)}" oninput="state.search=this.value; render();" placeholder="🔍 بحث بالنوع أو المقاس..." />
-      <button class="btn ${state.showCommercial ? 'btn-amber' : 'btn-slate'}" onclick="state.showCommercial=!state.showCommercial; render();">
-        ${state.showCommercial ? '👁️ إخفاء التجاري' : '🔒 إظهار التجاري'}
-      </button>
-    </div>
-    ${list.length ? list.map(i => `
-      <div class="price-row">
-        <div>
-          <div style="font-weight:800; font-size:14px;">${esc(i.type)}</div>
-          <div class="item-meta">${esc(i.size || '')}</div>
-        </div>
-        <div style="text-align:left;">
-          <div class="item-money c-mint" style="font-size:14.5px;">${fmtMoney(i.price)}</div>
-          ${state.showCommercial ? `<div class="item-meta c-gold">تجاري: ${fmtMoney(i.commercialPrice || 0)}</div>` : ''}
-        </div>
-      </div>
-    `).join('') : '<div class="empty">لا توجد أصناف مطابقة</div>'}
+
+    &lt;div style=&quot;display:flex; gap:8px; margin-bottom:10px;&quot;&gt;
+
+      &lt;input class=&quot;search-box&quot; style=&quot;margin-bottom:0; flex:1;&quot; type=&quot;search&quot; value=&quot;${esc(state.search)}&quot; oninput=&quot;state.search=this.value; render();&quot; placeholder=&quot;🔍 بحث بالنوع أو المقاس...&quot; /&gt;
+
+      &lt;button class=&quot;btn ${state.showCommercial ? &#39;btn-amber&#39; : &#39;btn-slate&#39;}&quot; onclick=&quot;state.showCommercial=!state.showCommercial; render();&quot;&gt;
+
+        ${state.showCommercial ? &#39;👁️ إخفاء التجاري&#39; : &#39;🔒 إظهار التجاري&#39;}
+
+      &lt;/button&gt;
+
+    &lt;/div&gt;
+
+    ${list.length ? list.map(i =&gt; `
+
+      &lt;div class=&quot;price-row&quot;&gt;
+
+        &lt;div&gt;
+
+          &lt;div style=&quot;font-weight:800; font-size:14px;&quot;&gt;${esc(i.type)}&lt;/div&gt;
+
+          &lt;div class=&quot;item-meta&quot;&gt;${esc(i.size || &#39;&#39;)}&lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div style=&quot;text-align:left;&quot;&gt;
+
+          &lt;div class=&quot;item-money c-mint&quot; style=&quot;font-size:14.5px;&quot;&gt;${fmtMoney(i.price)}&lt;/div&gt;
+
+          ${state.showCommercial ? `&lt;div class=&quot;item-meta c-gold&quot;&gt;تجاري: ${fmtMoney(i.commercialPrice || 0)}&lt;/div&gt;` : &#39;&#39;}
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    `).join(&#39;&#39;) : &#39;&lt;div class=&quot;empty&quot;&gt;لا توجد أصناف مطابقة&lt;/div&gt;&#39;}
+
   `;
+
 }
+
+
 
 function renderSettings() {
+
   return `
-    <div class="card">
-      <div class="card-title"><span>☁️ 1. الربط السحابي المباشر مع Google Drive</span></div>
-      <p class="item-meta" style="margin-top:0; line-height:1.6;">
-        برنامج الكمبيوتر يرفع النسخ تلقائياً لجوجل درايف بدون أي تعديل عليه. الصق هنا نفس رابط <strong>Google Apps Script</strong> واكتب الرمز السري لتسحب أحدث نسخة على موبايلك في ثانية:
-      </p>
-      <label class="field-lbl">رابط Google Apps Script (ينتهي بـ /exec):</label>
-      <input id="inpUrl" class="search-box" dir="ltr" style="text-align:left;" value="${esc(state.cfg.url || '')}" placeholder="https://script.google.com/macros/s/.../exec" />
-      <label class="field-lbl">الرمز السري (MOBILE_SECRET_TOKEN):</label>
-      <input id="inpToken" class="search-box" type="password" dir="ltr" style="text-align:left;" value="${esc(state.cfg.token || '')}" placeholder="مثال: baladna2026" />
-      <div style="display:flex; gap:8px; margin-top:6px;">
-        <button class="btn btn-emerald btn-full" onclick="saveAndSync()">💾 حفظ وسحب أحدث نسخة الآن</button>
-      </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title"><span>📂 2. بديل سريع: فتح ملف نسخة JSON من الموبايل مباشرة</span></div>
-      <p class="item-meta" style="margin-top:0;">لو أرسلت لنفسك ملف النسخة الاحتياطية على واتساب أو تيليجرام، يمكنك فتحه هنا فوراً بدون إنترنت:</p>
-      <label class="btn btn-blue btn-full" style="cursor:pointer;">
+    &lt;div class=&quot;card&quot;&gt;
+
+      &lt;div class=&quot;card-title&quot;&gt;&lt;span&gt;☁️ 1. الربط السحابي المباشر مع Google Drive&lt;/span&gt;&lt;/div&gt;
+
+      &lt;p class=&quot;item-meta&quot; style=&quot;margin-top:0; line-height:1.6;&quot;&gt;
+
+        برنامج الكمبيوتر يرفع النسخ تلقائياً لجوجل درايف بدون أي تعديل عليه. الصق هنا نفس رابط &lt;strong&gt;Google Apps Script&lt;/strong&gt; واكتب الرمز السري لتسحب أحدث نسخة على موبايلك في ثانية:
+
+      &lt;/p&gt;
+
+      &lt;label class=&quot;field-lbl&quot;&gt;رابط Google Apps Script (ينتهي بـ /exec):&lt;/label&gt;
+
+      &lt;input id=&quot;inpUrl&quot; class=&quot;search-box&quot; dir=&quot;ltr&quot; style=&quot;text-align:left;&quot; value=&quot;${esc(state.cfg.url || &#39;&#39;)}&quot; placeholder=&quot;\[suspicious link removed\]; /&gt;
+
+      &lt;label class=&quot;field-lbl&quot;&gt;الرمز السري (MOBILE_SECRET_TOKEN):&lt;/label&gt;
+
+      &lt;input id=&quot;inpToken&quot; class=&quot;search-box&quot; type=&quot;password&quot; dir=&quot;ltr&quot; style=&quot;text-align:left;&quot; value=&quot;${esc(state.cfg.token || &#39;&#39;)}&quot; placeholder=&quot;مثال: baladna2026&quot; /&gt;
+
+      &lt;div style=&quot;display:flex; gap:8px; margin-top:6px;&quot;&gt;
+
+        &lt;button class=&quot;btn btn-emerald btn-full&quot; onclick=&quot;saveAndSync()&quot;&gt;💾 حفظ وسحب أحدث نسخة الآن&lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+
+
+    &lt;div class=&quot;card&quot;&gt;
+
+      &lt;div class=&quot;card-title&quot;&gt;&lt;span&gt;📂 2. بديل سريع: فتح ملف نسخة JSON من الموبايل مباشرة&lt;/span&gt;&lt;/div&gt;
+
+      &lt;p class=&quot;item-meta&quot; style=&quot;margin-top:0;&quot;&gt;لو أرسلت لنفسك ملف النسخة الاحتياطية على واتساب أو تيليجرام، يمكنك فتحه هنا فوراً بدون إنترنت:&lt;/p&gt;
+
+      &lt;label class=&quot;btn btn-blue btn-full&quot; style=&quot;cursor:pointer;&quot;&gt;
+
         📥 اختيار ملف النسخة الاحتياطية (.json)
-        <input type="file" accept=".json" style="display:none;" onchange="importLocalJson(event)" />
-      </label>
-    </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>📜 3. كود Google Apps Script الجاهز</span>
-        <button class="btn btn-amber" onclick="copyScript()">📋 نسخ الكود</button>
-      </div>
-      <p class="item-meta" style="margin-top:0;">انسخ هذا الكود في مشروعك على <strong>script.google.com</strong> ثم اضغط Deploy → New deployment → Anyone:</p>
-      <div class="code-box">${esc(APPS_SCRIPT_CODE)}</div>
-    </div>
+        &lt;input type=&quot;file&quot; accept=&quot;.json&quot; style=&quot;display:none;&quot; onchange=&quot;importLocalJson(event)&quot; /&gt;
+
+      &lt;/label&gt;
+
+    &lt;/div&gt;
+
+
+
+    &lt;div class=&quot;card&quot;&gt;
+
+      &lt;div class=&quot;card-title&quot;&gt;
+
+        &lt;span&gt;📜 3. كود Google Apps Script الجاهز&lt;/span&gt;
+
+        &lt;button class=&quot;btn btn-amber&quot; onclick=&quot;copyScript()&quot;&gt;📋 نسخ الكود&lt;/button&gt;
+
+      &lt;/div&gt;
+
+      &lt;p class=&quot;item-meta&quot; style=&quot;margin-top:0;&quot;&gt;انسخ هذا الكود في مشروعك على &lt;strong&gt;script.google.com&lt;/strong&gt; ثم اضغط Deploy → New deployment → Anyone:&lt;/p&gt;
+
+      &lt;div class=&quot;code-box&quot;&gt;${esc(APPS_SCRIPT_CODE)}&lt;/div&gt;
+
+    &lt;/div&gt;
+
   `;
+
 }
+
+
 
 function render() {
+
   updateHeader();
-  const root = document.getElementById('mainView');
-  if (state.tab === 'dashboard') root.innerHTML = renderDashboard();
-  else if (state.tab === 'customers') root.innerHTML = renderCustomers();
-  else if (state.tab === 'repairs') root.innerHTML = renderRepairs();
-  else if (state.tab === 'partners') root.innerHTML = renderPartners();
-  else if (state.tab === 'prints') root.innerHTML = renderPrints();
+
+  const root = document.getElementById(&#39;mainView&#39;);
+
+  if (state.tab === &#39;dashboard&#39;) root.innerHTML = renderDashboard();
+
+  else if (state.tab === &#39;customers&#39;) root.innerHTML = renderCustomers();
+
+  else if (state.tab === &#39;repairs&#39;) root.innerHTML = renderRepairs();
+
+  else if (state.tab === &#39;partners&#39;) root.innerHTML = renderPartners();
+
+  else if (state.tab === &#39;prints&#39;) root.innerHTML = renderPrints();
+
   else root.innerHTML = renderSettings();
+
 }
+
+
 
 function openStatement(id) {
-  const p = (state.data.debts || []).find(x => x.id === id);
+
+  const p = (state.data.debts || []).find(x =&gt; x.id === id);
+
   if (!p) return;
-  document.getElementById('mTitle').textContent = 'كشف حساب: ' + p.name;
-  document.getElementById('mSub').textContent = 'الرصيد الحالي: ' + fmtMoney(p.amount) + (p.phone ? ' • ' + p.phone : '');
+
+  document.getElementById(&#39;mTitle&#39;).textContent = &#39;كشف حساب: &#39; + p.name;
+
+  document.getElementById(&#39;mSub&#39;).textContent = &#39;الرصيد الحالي: &#39; + fmtMoney(p.amount) + (p.phone ? &#39; • &#39; + p.phone : &#39;&#39;);
+
   const logs = p.history || [];
-  document.getElementById('mBody').innerHTML = `
-    <div style="margin-bottom:12px;">
-      <button class="btn btn-wa btn-full" onclick="sendCustomerWa('${esc(p.id)}', true)">💬 إرسال هذا الكشف عبر واتساب</button>
-    </div>
-    ${logs.length ? logs.map(l => `
-      <div class="log-row">
-        <div>
-          <div style="font-weight:800; font-size:13px;">${esc(l.desc)}</div>
-          <div class="item-meta">${esc(l.date || '')}</div>
-        </div>
-        <div class="item-money ${l.type === 'pay' ? 'c-mint' : 'c-gold'}" style="font-size:13.5px;">
-          ${l.type === 'pay' ? '- ' : '+ '}${fmtMoney(l.amount)}
-        </div>
-      </div>
-    `).join('') : '<div class="empty">لا توجد حركات مسجلة</div>'}
+
+  document.getElementById(&#39;mBody&#39;).innerHTML = `
+
+    &lt;div style=&quot;margin-bottom:12px;&quot;&gt;
+
+      &lt;button class=&quot;btn btn-wa btn-full&quot; onclick=&quot;sendCustomerWa(&#39;${esc(p.id)}&#39;, true)&quot;&gt;💬 إرسال هذا الكشف عبر واتساب&lt;/button&gt;
+
+    &lt;/div&gt;
+
+    ${logs.length ? logs.map(l =&gt; `
+
+      &lt;div class=&quot;log-row&quot;&gt;
+
+        &lt;div&gt;
+
+          &lt;div style=&quot;font-weight:800; font-size:13px;&quot;&gt;${esc(l.desc)}&lt;/div&gt;
+
+          &lt;div class=&quot;item-meta&quot;&gt;${esc(l.date || &#39;&#39;)}&lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;item-money ${l.type === &#39;pay&#39; ? &#39;c-mint&#39; : &#39;c-gold&#39;}&quot; style=&quot;font-size:13.5px;&quot;&gt;
+
+          ${l.type === &#39;pay&#39; ? &#39;- &#39; : &#39;+ &#39;}${fmtMoney(l.amount)}
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    `).join(&#39;&#39;) : &#39;&lt;div class=&quot;empty&quot;&gt;لا توجد حركات مسجلة&lt;/div&gt;&#39;}
+
   `;
-  document.getElementById('statementModal').classList.add('open');
+
+  document.getElementById(&#39;statementModal&#39;).classList.add(&#39;open&#39;);
+
 }
+
 function closeModal() {
-  document.getElementById('statementModal').classList.remove('open');
+
+  document.getElementById(&#39;statementModal&#39;).classList.remove(&#39;open&#39;);
+
 }
+
+
 
 function sendCustomerWa(id, fullStatement) {
-  const p = (state.data.debts || []).find(x => x.id === id);
+
+  const p = (state.data.debts || []).find(x =&gt; x.id === id);
+
   if (!p) return;
-  const shop = state.data.shopName || 'مركز بلدنا';
+
+  const shop = state.data.shopName || &#39;مركز بلدنا&#39;;
+
   if (!fullStatement) {
-    const msg = `مرحباً أستاذ/ ${p.name} 🌷\nتحية طيبة من *${shop}*\n\nنود تذكيركم بأن الرصيد المتبقي في حسابكم لدينا هو: *${fmtMoney(p.amount)}*\n(آخر حركة: ${p.date || ''})\n\nشكراً لتعاملكم معنا 🌟`;
+
+    const msg = `مرحباً أستاذ/ ${p.name} 🌷\nتحية طيبة من *${shop}*\n\nنود تذكيركم بأن الرصيد المتبقي في حسابكم لدينا هو: *${fmtMoney(p.amount)}*\n(آخر حركة: ${p.date || &#39;&#39;})\n\nشكراً لتعاملكم معنا 🌟`;
+
     openWa(p.phone, msg);
+
   } else {
+
     const logs = (p.history || []).slice(0, 10);
-    const logsTxt = logs.length ? '\n📋 *آخر الحركات:*\n' + logs.map(l => `• ${l.date || ''}: ${l.desc} (${l.type === 'pay' ? 'سداد -' : 'آجل +'}${fmtMoney(l.amount)})`).join('\n') : '';
+
+    const logsTxt = logs.length ? &#39;\n📋 *آخر الحركات:*\n&#39; + logs.map(l =&gt; `• ${l.date || &#39;&#39;}: ${l.desc} (${l.type === &#39;pay&#39; ? &#39;سداد -&#39; : &#39;آجل +&#39;}${fmtMoney(l.amount)})`).join(&#39;\n&#39;) : &#39;&#39;;
+
     const msg = `مرحباً أستاذ/ ${p.name} 🌷\n*كشف حساب من ${shop}*\n\n💰 *الرصيد المتبقي:* ${fmtMoney(p.amount)}${logsTxt}\n\nشكراً لتعاملكم معنا 🌟`;
+
     openWa(p.phone, msg);
+
   }
+
 }
+
+
 
 function sendRepairWa(id) {
-  const r = (state.data.repairs || []).find(x => x.id === id);
+
+  const r = (state.data.repairs || []).find(x =&gt; x.id === id);
+
   if (!r) return;
-  const shop = state.data.shopName || 'مركز بلدنا';
+
+  const shop = state.data.shopName || &#39;مركز بلدنا&#39;;
+
   const [stText] = repairStatusLabel(r.status);
+
   const rem = getRepairRemaining(r);
-  const msg = `مرحباً أستاذ/ ${r.customerName} 🌷\nتحية طيبة من *${shop}*\n\nبخصوص جهازكم: *${r.deviceType || ''} ${r.model || ''}* (تذكرة ${r.ticketNo || ''})\n📌 الحالة الحالية: *${stText}*\n💰 المتبقي عند الاستلام: *${fmtMoney(rem)}*\n\nفي انتظار تشريفكم 🌟`;
+
+  const msg = `مرحباً أستاذ/ ${r.customerName} 🌷\nتحية طيبة من *${shop}*\n\nبخصوص جهازكم: *${r.deviceType || &#39;&#39;} ${r.model || &#39;&#39;}* (تذكرة ${r.ticketNo || &#39;&#39;})\n📌 الحالة الحالية: *${stText}*\n💰 المتبقي عند الاستلام: *${fmtMoney(rem)}*\n\nفي انتظار تشريفكم 🌟`;
+
   openWa(r.customerPhone, msg);
+
 }
+
+
 
 async function saveAndSync() {
-  const url = (document.getElementById('inpUrl').value || '').trim();
-  const token = (document.getElementById('inpToken').value || '').trim();
-  if (!url || !url.includes('/exec')) { showToast('يرجى إدخال رابط Google Apps Script ينتهي بـ /exec', true); return; }
-  if (!token) { showToast('يرجى إدخال الرمز السري (Token)', true); return; }
+
+  const url = (document.getElementById(&#39;inpUrl&#39;).value || &#39;&#39;).trim();
+
+  const token = (document.getElementById(&#39;inpToken&#39;).value || &#39;&#39;).trim();
+
+  if (!url || !url.includes(&#39;/exec&#39;)) { showToast(&#39;يرجى إدخال رابط Google Apps Script ينتهي بـ /exec&#39;, true); return; }
+
+  if (!token) { showToast(&#39;يرجى إدخال الرمز السري (Token)&#39;, true); return; }
+
   state.cfg.url = url;
+
   state.cfg.token = token;
+
   saveCfg();
+
   await syncFromCloud();
+
 }
 
-async function syncFromCloud() {
+
+
+async function syncFromCloud(silent = false) {
+
   if (!state.cfg.url || !state.cfg.token) {
-    switchTab('settings');
-    showToast('أدخل رابط جوجل درايف والرمز السري أولاً', true);
+
+    switchTab(&#39;settings&#39;);
+
+    showToast(&#39;أدخل رابط جوجل درايف والرمز السري أولاً&#39;, true);
+
     return;
+
   }
-  const btn = document.getElementById('btnSyncNow');
-  btn.classList.add('loading');
-  btn.textContent = '⏳ جاري...';
+
+  const btn = document.getElementById(&#39;btnSyncNow&#39;);
+
+  btn.classList.add(&#39;loading&#39;);
+
+  btn.textContent = &#39;⏳ جاري...&#39;;
+
   try {
-    const sep = state.cfg.url.includes('?') ? '&' : '?';
-    const fullUrl = state.cfg.url + sep + 'token=' + encodeURIComponent(state.cfg.token) + '&_=' + Date.now();
+
+    const sep = state.cfg.url.includes(&#39;?&#39;) ? &#39;&amp;&#39; : &#39;?&#39;;
+
+    const fullUrl = state.cfg.url + sep + &#39;token=&#39; + encodeURIComponent(state.cfg.token) + &#39;&amp;_=&#39; + Date.now();
+
     const res = await fetch(fullUrl);
+
     const json = await res.json();
-    if (json && json.status === 'error') throw new Error(json.error || 'خطأ في السكربت');
-    if (!json || (!Array.isArray(json.debts) && !Array.isArray(json.sales))) {
-      throw new Error('الملف المستلم ليس نسخة احتياطية صالحة لبرنامج بلدنا');
+
+    if (json &amp;&amp; json.status === &#39;error&#39;) throw new Error(json.error || &#39;خطأ في السكربت&#39;);
+
+    if (!json || (!Array.isArray(json.debts) &amp;&amp; !Array.isArray(json.sales))) {
+
+      throw new Error(&#39;الملف المستلم ليس نسخة احتياطية صالحة لبرنامج بلدنا&#39;);
+
     }
+
     json.isDemo = false;
-    state.cfg.lastSync = new Date().toLocaleString('ar-EG');
+
+    state.cfg.lastSync = new Date().toLocaleString(&#39;ar-EG&#39;);
+
     saveCfg();
+
     saveData(json);
-    showToast('✅ تم سحب أحدث نسخة من Google Drive بنجاح!');
-    if (state.tab === 'settings') switchTab('dashboard'); else render();
+
+    if (!silent) showToast(&#39;✅ تم سحب أحدث نسخة من Google Drive بنجاح!&#39;);
+
+    if (state.tab === &#39;settings&#39;) switchTab(&#39;dashboard&#39;); else render();
+
   } catch (err) {
-    showToast('تعذر التحديث: ' + (err.message || 'تأكد من الرابط والإنترنت'), true);
+
+    showToast(&#39;تعذر التحديث: &#39; + (err.message || &#39;تأكد من الرابط والإنترنت&#39;), true);
+
   } finally {
-    btn.classList.remove('loading');
-    btn.textContent = '🔄 تحديث';
+
+    btn.classList.remove(&#39;loading&#39;);
+
+    btn.textContent = &#39;🔄 تحديث&#39;;
+
   }
+
 }
+
+
 
 function importLocalJson(e) {
-  const file = e.target.files && e.target.files[0];
+
+  const file = e.target.files &amp;&amp; e.target.files[0];
+
   if (!file) return;
+
   const reader = new FileReader();
-  reader.onload = (ev) => {
+
+  reader.onload = (ev) =&gt; {
+
     try {
+
       const json = JSON.parse(ev.target.result);
-      if (!json || (!Array.isArray(json.debts) && !Array.isArray(json.sales))) throw new Error('ملف غير صالح');
+
+      if (!json || (!Array.isArray(json.debts) &amp;&amp; !Array.isArray(json.sales))) throw new Error(&#39;ملف غير صالح&#39;);
+
       json.isDemo = false;
-      state.cfg.lastSync = new Date().toLocaleString('ar-EG');
+
+      state.cfg.lastSync = new Date().toLocaleString(&#39;ar-EG&#39;);
+
       saveCfg();
+
       saveData(json);
-      showToast('✅ تم فتح بيانات النسخة بنجاح!');
-      switchTab('dashboard');
+
+      showToast(&#39;✅ تم فتح بيانات النسخة بنجاح!&#39;);
+
+      switchTab(&#39;dashboard&#39;);
+
     } catch (err) {
-      showToast('ملف النسخة غير صالح: ' + err.message, true);
+
+      showToast(&#39;ملف النسخة غير صالح: &#39; + err.message, true);
+
     }
-    e.target.value = '';
+
+    e.target.value = &#39;&#39;;
+
   };
+
   reader.readAsText(file);
+
 }
+
+
 
 function copyScript() {
+
   navigator.clipboard.writeText(APPS_SCRIPT_CODE)
-    .then(() => showToast('✅ تم نسخ كود Google Apps Script!'))
-    .catch(() => showToast('حدّد الكود وانسخه يدوياً', true));
+
+    .then(() =&gt; showToast(&#39;✅ تم نسخ كود Google Apps Script!&#39;))
+
+    .catch(() =&gt; showToast(&#39;حدّد الكود وانسخه يدوياً&#39;, true));
+
 }
 
+
+
 render();
-</script>
-</body>
-</html>
+
+
+
+// سحب أحدث نسخة تلقائياً فور فتح التطبيق أو العودة إليه (إذا كان مربوطاً بجوجل درايف)
+
+let lastAutoSyncAt = 0;
+
+function autoSyncOnOpen() {
+
+  if (state.cfg &amp;&amp; state.cfg.url &amp;&amp; state.cfg.token) {
+
+    const now = Date.now();
+
+    if (now - lastAutoSyncAt &gt; 15000) {
+
+      lastAutoSyncAt = now;
+
+      syncFromCloud(true);
+
+    }
+
+  }
+
+}
+
+window.addEventListener(&#39;DOMContentLoaded&#39;, autoSyncOnOpen);
+
+document.addEventListener(&#39;visibilitychange&#39;, () =&gt; {
+
+  if (!document.hidden) autoSyncOnOpen();
+
+});
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+
